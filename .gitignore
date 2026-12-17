@@ -15,10 +15,6 @@ __pycache__/
 .env
 .streamlit/secrets.toml
 
-# Generated reports and private records
-reports/
-private_data/
-
 # IDE settings
 .vscode/
 
