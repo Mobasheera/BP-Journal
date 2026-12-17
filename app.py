@@ -1,5 +1,8 @@
 from datetime import datetime
+from pathlib import Path
+from report_generator import generate_pdf
 
+import base64
 import pandas as pd
 import streamlit as st
 import plotly.express as px
@@ -18,13 +21,41 @@ from data_manager import (
 )
 
 
+ASSETS = Path(__file__).resolve().parent / "assets"
+
 st.set_page_config(
     page_title="BP Journal",
-    page_icon="❤️",
+    page_icon=str(ASSETS / "favicon.png"),
     layout="wide",
 )
 
-st.title("BP Journal")
+logo_path = ASSETS / "bp-journal-dark.svg"
+
+logo_base64 = base64.b64encode(
+    logo_path.read_bytes()
+).decode("utf-8")
+
+st.markdown(
+    f"""
+    <div style="
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        margin-bottom: 8px;
+    ">
+        <img
+            src="data:image/svg+xml;base64,{logo_base64}"
+            alt="BP Journal logo"
+            style="width: 64px; height: 64px;"
+        />
+        <h1 style="margin: 0; padding: 0;">
+            BP Journal
+        </h1>
+    </div>
+    """,
+    unsafe_allow_html=True,
+)
+
 st.caption(
     "Home Blood Pressure Tracking, Analytics and Reporting"
 )
@@ -438,6 +469,41 @@ st.download_button(
     mime="text/csv",
 )
 
+# PDF report generation
+st.divider()
+st.header("Consultation Report")
+
+st.write(
+    "Download a consolidated PDF report containing "
+    "the currently displayed measurements, statistical "
+    "summaries and historical trends."
+)
+
+st.caption(
+    "The report respects the selected filters and "
+    "does not estimate missing measurement dates or times."
+)
+
+try:
+    pdf_data = generate_pdf(
+        df,
+        scope=filter_mode,
+        invalid_count=len(invalid_data),
+        range_warning_count=len(
+            find_device_range_warnings(df)
+        ),
+    )
+
+    st.download_button(
+        label="Download PDF Report",
+        data=pdf_data,
+        file_name="BP-Journal-Consultation-Report.pdf",
+        mime="application/pdf",
+        type="primary",
+    )
+
+except Exception as error:
+    st.error(f"Unable to generate PDF report: {error}")
 
 # Disclaimer
 st.divider()

@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="148 186 920 920" role="img" aria-labelledby="title">
+  <title id="title">BP Journal</title>
+  <!-- Soft silver journal cover -->
+  <path fill="#D6D3D1" d="M391 224H875C946 224 1002 278 1002 350V941C1002 1014 949 1069 875 1069H391C318 1069 268 1020 268 947V350C268 279 320 224 391 224Z"/>
+  <!-- Dark front page and rounded lower page edge -->
+  <path fill="#292725" d="M423 281H872C911 281 942 312 942 351V866C942 893 920 915 893 915H354V351C354 312 385 281 423 281Z"/>
+  <path fill="#292725" d="M375 956H920Q936 956 947 952C940 990 912 1017 868 1017H375C350 1017 333 1005 333 987S350 956 375 956Z"/>
+  <!-- Three binder rings -->
+  <g fill="#D6D3D1">
+    <rect x="213" y="399" width="195" height="80" rx="40"/>
+    <rect x="213" y="570" width="195" height="81" rx="40.5"/>
+    <rect x="213" y="745" width="195" height="81" rx="40.5"/>
+  </g>
+  <!-- Heart -->
+  <path fill="#F43F4F" d="M668 395C641 364 610 348 573 348C503 348 446 404 446 477C446 564 526 635 644 717Q660 730 678 717C797 636 886 562 886 477C886 405 834 348 765 348C726 348 694 365 668 395Z"/>
+  <!-- Pulse -->
+  <path d="M496 538H599L639 438L687 630L737 514L757 538H833" fill="none" stroke="#FFFFFF" stroke-width="33" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Journal entry lines -->
+  <g fill="#D6D3D1">
+    <rect x="470" y="749" width="387" height="46" rx="23"/>
+    <rect x="469" y="822" width="388" height="47" rx="23.5"/>
+  </g>
+</svg>
