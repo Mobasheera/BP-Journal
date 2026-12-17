@@ -18,7 +18,7 @@
     <a href="#features">Features</a> ·
     <a href="#getting-started">Getting Started</a> ·
     <a href="#actual-output">Actual Output</a> ·
-    <a href="#demo">Demo</a>
+    <a href="#demonstration">Demo</a>
   </p>
 </div>
 
