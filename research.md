@@ -3,7 +3,7 @@
 ## 1. Problem Statement
 
 - My father regularly measures his blood pressure and pulse using a digital blood pressure monitor at home.
-- The monitor stores only the latest 30 readings, making older measurements inaccessible through the device.
+- The monitor stores only the latest 60 readings, making older measurements inaccessible through the device.
 - He takes photographs of individual readings, but does not maintain a structured long-term record.
 - Retrieving, comparing and presenting historical measurements during medical consultations can be inconvenient.
 - A simple tool is needed to organize these readings, visualize historical trends and generate consolidated reports for medical consultations.
