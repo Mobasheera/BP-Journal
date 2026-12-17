@@ -263,6 +263,16 @@ The included assignment dataset is separate from the runtime working file. The `
 
 ---
 
+## License
+
+The source code of BP Journal is licensed under the MIT License.
+See the [LICENSE](LICENSE) file for details.
+
+Personal health records, fieldwork evidence and third-party device
+documentation are not covered by this license.
+
+---
+
 <p align="center">
   <strong>BP Journal</strong><br>
   Preserve the readings. Understand the records. Share the history.
