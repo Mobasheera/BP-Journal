@@ -82,3 +82,117 @@ def find_device_range_warnings(df):
     ]
 
     return warnings
+
+from shutil import copyfile
+
+
+PRIVATE_DATA_FILE = (
+    Path(__file__).resolve().parent
+    / "private_data"
+    / "records.csv"
+)
+
+
+def initialize_storage():
+    """Create a private working copy of the original dataset."""
+
+    PRIVATE_DATA_FILE.parent.mkdir(
+        parents=True,
+        exist_ok=True
+    )
+
+    if not PRIVATE_DATA_FILE.exists():
+        copyfile(DATA_FILE, PRIVATE_DATA_FILE)
+
+
+def save_data(df):
+    """Save records to private local storage."""
+
+    PRIVATE_DATA_FILE.parent.mkdir(
+        parents=True,
+        exist_ok=True
+    )
+
+    temporary_file = PRIVATE_DATA_FILE.with_suffix(".tmp")
+
+    df[REQUIRED_COLUMNS].to_csv(
+        temporary_file,
+        index=False
+    )
+
+    temporary_file.replace(PRIVATE_DATA_FILE)
+
+
+def add_reading(df, date, time, systolic, diastolic, pulse):
+    """Add a new measurement without changing existing records."""
+
+    existing_ids = pd.to_numeric(
+        df["reading_id"],
+        errors="coerce"
+    ).dropna()
+
+    new_id = (
+        min(0, int(existing_ids.min()) - 1)
+        if not existing_ids.empty
+        else 0
+    )
+
+    new_record = pd.DataFrame([{
+        "reading_id": new_id,
+        "date": str(date) if date else "",
+        "time": str(time) if time else "",
+        "systolic": systolic,
+        "diastolic": diastolic,
+        "pulse": pulse,
+    }])
+
+    updated_data = pd.concat(
+        [new_record, df],
+        ignore_index=True
+    )
+
+    save_data(updated_data)
+
+
+def filter_by_date(df, start_date, end_date):
+    """Return records within a verified measurement date range."""
+
+    dates = pd.to_datetime(
+        df["date"],
+        format="%Y-%m-%d",
+        errors="coerce"
+    )
+
+    mask = dates.between(
+        pd.Timestamp(start_date),
+        pd.Timestamp(end_date)
+    )
+
+    return df.loc[mask].copy()
+
+
+def calculate_monthly_statistics(df):
+    """Calculate monthly averages using dated records only."""
+
+    monthly_data = df.copy()
+
+    monthly_data["date"] = pd.to_datetime(
+        monthly_data["date"],
+        format="%Y-%m-%d",
+        errors="coerce"
+    )
+
+    monthly_data = monthly_data.dropna(
+        subset=["date"]
+    )
+
+    monthly_data["month"] = (
+        monthly_data["date"].dt.to_period("M").astype(str)
+    )
+
+    return monthly_data.groupby("month").agg(
+        readings=("systolic", "count"),
+        systolic=("systolic", "mean"),
+        diastolic=("diastolic", "mean"),
+        pulse=("pulse", "mean")
+    ).round(1).reset_index()
