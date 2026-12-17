@@ -263,6 +263,20 @@ The included assignment dataset is separate from the runtime working file. The `
 
 ---
 
+## Demonstration
+
+Watch the three-minute demonstration of BP Journal, showcasing
+its interactive dashboard, record management, data validation
+and PDF report generation.
+
+[![BP Journal Demonstration](screenshots/dashboard.png)](https://drive.google.com/drive/folders/1GY3gDOkA5anXQYJZJVsO0pivGv2X4mvA?usp=sharing)
+
+**[▶ Watch Full Demonstration](https://drive.google.com/drive/folders/1GY3gDOkA5anXQYJZJVsO0pivGv2X4mvA?usp=sharing)**
+
+Duration: 3 minutes
+
+---
+
 ## License
 
 The source code of BP Journal is licensed under the MIT License.
